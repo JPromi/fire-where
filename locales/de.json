@@ -104,7 +104,7 @@
         "feldkirchen": "Feldkirchen",
         "hermagor": "Hermagor",
         "voelkermarkt": "Völkermarkt",
-        "waiern": "Wolfsberg"
+        "wolfsberg": "Wolfsberg"
       },
       "sb": {
         "salzburg": "Salzburg Stadt",
@@ -151,7 +151,8 @@
       "LA_WASTL_PUB": "WASTL Niederösterreich",
       "UA_LFV_PUB": "LFV Oberösterreich",
       "ST_LFV_PUB": "LFV Steiermark",
-      "TYROL_LFS_APP": "Einsätze Tirol App"
+      "TYROL_LFS_APP": "Einsätze Tirol App",
+      "CA_LFV_PUB": "LFV Kärnten"
     },
     "language": {
       "de": "Deutsch",

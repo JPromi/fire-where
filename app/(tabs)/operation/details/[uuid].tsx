@@ -94,10 +94,20 @@ export default function OperationDetailScreen() {
         setLaShowExtendedData(laExtendedMode);
 
         if (laExtendedMode) {
-          const operations = await LaInfoscreenService.getHistoryOperations();
-          const laOperation = operations?.CurrentState === "data"
-            ? operations.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId)
+          setLoading(false);
+          setRefreshing(false);
+          const operationsNow = await LaInfoscreenService.getActiveOperations();
+
+          let laOperation = operationsNow?.CurrentState === "data"
+            ? operationsNow.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId)
             : undefined;
+
+            if (!laOperation) {
+              const operationsHistory = await LaInfoscreenService.getHistoryOperations();
+              if (operationsHistory?.CurrentState === "data") {
+                laOperation = operationsHistory.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId);
+              }
+            }
 
           setInfoscreenOperation(laOperation);
           if (laOperation) {
@@ -128,13 +138,20 @@ export default function OperationDetailScreen() {
   function getDate(dateString: string | undefined): string {
     if (dateString) {
       const date = new Date(dateString);
-      return date.toLocaleDateString("de-DE", {
+
+      let dateResult = date.toLocaleDateString("de-DE", {
         year: "numeric",
         month: "2-digit",
         day: "2-digit",
         hour: "2-digit",
         minute: "2-digit",
       });
+
+      if (operation?.system.serviceOrigin === ServiceOriginEnum.CA_LFV_PUB) {
+        dateResult = dateResult.slice(0, -2) + "xx";
+      }
+
+      return dateResult;
     } else {
       return t("common.unknown");
     }
@@ -182,6 +199,9 @@ export default function OperationDetailScreen() {
       operation.system.serviceOrigin === ServiceOriginEnum.LA_WASTL_PUB && !infoscreenOperation
     ) {
       newDateString = newDateString.slice(0, -1) + "x";
+      return newDateString;
+    } else if(operation?.system.serviceOrigin === ServiceOriginEnum.CA_LFV_PUB) {
+      newDateString = newDateString.slice(0, -2) + "xx";
       return newDateString;
     } else {
       return newDateString;
@@ -429,28 +449,30 @@ export default function OperationDetailScreen() {
                     </ThemedText>
                     <ThemedText>{getDate(operation.startTime)}</ThemedText>
                   </View>
-
-                  <View>
-                    <ThemedText
-                      style={{
-                        opacity: 0.5,
-                        fontSize: 14,
-                        lineHeight: 15,
-                        textAlign: "right",
-                      }}
-                    >
-                      {operation.endTime
-                        ? t("operation.details.operationDuration")
-                        : t("operation.details.inOperationSince")}
-                    </ThemedText>
-                    <ThemedText
-                      style={{
-                        textAlign: "right",
-                      }}
-                    >
-                      {getOperationTotalTime()}
-                    </ThemedText>
-                  </View>
+                  { operation?.system.serviceOrigin !== ServiceOriginEnum.CA_LFV_PUB && (
+                    <View>
+                      <ThemedText
+                        style={{
+                          opacity: 0.5,
+                          fontSize: 14,
+                          lineHeight: 15,
+                          textAlign: "right",
+                        }}
+                      >
+                        {operation.endTime
+                          ? t("operation.details.operationDuration")
+                          : t("operation.details.inOperationSince")}
+                      </ThemedText>
+                      <ThemedText
+                        style={{
+                          textAlign: "right",
+                        }}
+                      >
+                        {getOperationTotalTime()}
+                      </ThemedText>
+                    </View>
+                  ) }
+                  
                 </View>
               </View>
 
