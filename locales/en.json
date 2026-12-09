@@ -104,7 +104,7 @@
         "feldkirchen": "Feldkirchen",
         "hermagor": "Hermagor",
         "voelkermarkt": "Völkermarkt",
-        "waiern": "Wolfsberg"
+        "wolfsberg": "Wolfsberg"
       },
       "sb": {
         "salzburg": "Salzburg City",
@@ -151,7 +151,8 @@
       "LA_WASTL_PUB": "WASTL Lower Austria",
       "UA_LFV_PUB": "LFV Upper Austria",
       "ST_LFV_PUB": "LFV Styria",
-      "TYROL_LFS_APP": "Tyrol Incidents App"
+      "TYROL_LFS_APP": "Tyrol Incidents App",
+      "CA_LFV_PUB": "LFV Carinthia"
     }
   },
   "common": {

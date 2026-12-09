@@ -104,7 +104,7 @@
         "feldkirchen": "Feldkirchen",
         "hermagor": "Hermagor",
         "voelkermarkt": "Völkermarkt",
-        "waiern": "Wolfsberg"
+        "wolfsberg": "Wolfsberg"
       },
       "sb": {
         "salzburg": "Salzburg város",
@@ -151,7 +151,8 @@
       "LA_WASTL_PUB": "WASTL Donja Austrija",
       "UA_LFV_PUB": "LFV Gornja Austrija",
       "ST_LFV_PUB": "LFV Štajerska",
-      "TYROL_LFS_APP": "Aplikacija Tirol - intervencije"
+      "TYROL_LFS_APP": "Aplikacija Tirol - intervencije",
+      "CA_LFV_PUB": "LFV Koruška"
     }
   },
   "common": {
