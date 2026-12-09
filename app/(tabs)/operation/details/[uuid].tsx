@@ -94,10 +94,20 @@ export default function OperationDetailScreen() {
         setLaShowExtendedData(laExtendedMode);
 
         if (laExtendedMode) {
-          const operations = await LaInfoscreenService.getHistoryOperations();
-          const laOperation = operations?.CurrentState === "data"
-            ? operations.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId)
+          setLoading(false);
+          setRefreshing(false);
+          const operationsNow = await LaInfoscreenService.getActiveOperations();
+
+          let laOperation = operationsNow?.CurrentState === "data"
+            ? operationsNow.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId)
             : undefined;
+
+            if (!laOperation) {
+              const operationsHistory = await LaInfoscreenService.getHistoryOperations();
+              if (operationsHistory?.CurrentState === "data") {
+                laOperation = operationsHistory.EinsatzData?.find((op) => op.EinsatzID === loadedOperation.externalIds.lowerAustriaSysId);
+              }
+            }
 
           setInfoscreenOperation(laOperation);
           if (laOperation) {
