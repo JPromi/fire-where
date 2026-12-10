@@ -1,5 +1,7 @@
+import { AlarmCategoryEnum } from "@/enums/AlarmCategoryEnum";
 import { OperationVariablesService } from "@/services/local/OperationVariablesService";
 import { Text, useColorScheme, View } from "react-native";
+import { IconSymbol } from "./IconSymbol";
 
 export function OperationTypeView({
   alarm,
@@ -10,6 +12,7 @@ export function OperationTypeView({
     level?: number;
     levelAddition?: string;
     message?: string;
+    category: AlarmCategoryEnum;
     upperAustriaId?: string;
     upperAustriaType?: string;
     tyrolOrganization?: string;
@@ -25,7 +28,7 @@ export function OperationTypeView({
     return (
       <View
         style={{
-          backgroundColor: OperationVariablesService.getOperationTypeColor(alarm.type || '', colorScheme),
+          backgroundColor: OperationVariablesService.getOperationTypeColor(alarm.category, colorScheme),
           width: size == 'list' ? 45 : 64,
           height: size == 'list' ? 45 : 64,
           borderRadius: size == 'list' ? 4 : 8,
@@ -35,7 +38,7 @@ export function OperationTypeView({
         }}>
         <Text
           style={{
-            color: OperationVariablesService.getOperationTypeTextColor(alarm.type || '', colorScheme),
+            color: OperationVariablesService.getOperationTypeTextColor(alarm.category, colorScheme),
             fontWeight: 'bold',
             textAlign: 'center',
             fontSize:
@@ -45,14 +48,12 @@ export function OperationTypeView({
           }}>{alarm.type}{alarm.level}{alarm.levelAddition}</Text>
       </View>
     );
-  }
-
-  if(alarm?.tyrolCategory) {
+  } else if(alarm?.tyrolCategory) {
     // FW-A-BRANDG
     return (
       <View
         style={{
-          backgroundColor: OperationVariablesService.getOperationCategoryColorTyrol(alarm?.tyrolCategory || '', colorScheme),
+          backgroundColor: OperationVariablesService.getOperationTypeColor(alarm.category, colorScheme),
           width: size == 'list' ? 100 : 120,
           height: size == 'list' ? 45 : 52,
           borderRadius: size == 'list' ? 3 : 8,
@@ -64,14 +65,14 @@ export function OperationTypeView({
           {size == 'detail' && alarm?.tyrolOrganization ? (
             <Text
               style={{
-                color: OperationVariablesService.getOperationCategoryTextColorTyrol(alarm.tyrolCategory || '', colorScheme),
+                color: OperationVariablesService.getOperationTypeColor(alarm.category, colorScheme),
                 fontWeight: 'semibold',
                 fontSize: 14,
               }}>{`${alarm?.tyrolOutOrder}`}</Text>
           ) : null}
           <Text
             style={{
-              color: OperationVariablesService.getOperationCategoryTextColorTyrol(alarm?.tyrolCategory || '', colorScheme),
+              color: OperationVariablesService.getOperationTypeTextColor(alarm.category, colorScheme),
               fontWeight: 'bold',
               textAlign: 'center',
               fontSize:
@@ -81,5 +82,25 @@ export function OperationTypeView({
             }}>{`${alarm.tyrolCategory}`}</Text>
       </View>
     );
-  }
+  } else {
+    // Icon
+    return (
+      <View
+        style={{
+          backgroundColor: OperationVariablesService.getOperationTypeColor(alarm.category, colorScheme),
+          width: size == 'list' ? 45 : 64,
+          height: size == 'list' ? 45 : 64,
+          borderRadius: size == 'list' ? 4 : 8,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
+        <IconSymbol
+          name={OperationVariablesService.getOperationTypeIcon(alarm.category)}
+          size={size == 'list' ? 20 : 30}
+          color={OperationVariablesService.getOperationTypeTextColor(alarm.category, colorScheme)}
+          />
+      </View>
+    );
+  }  
 }

@@ -2,7 +2,7 @@ import * as fa from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { OpaqueColorValue, StyleProp, TextStyle } from 'react-native';
 
-type IconSymbolName =
+export type IconSymbolName =
   | 'house.fill'
   | 'paperplane.fill'
   | 'chevron.left.forwardslash.chevron.right'
@@ -26,7 +26,12 @@ type IconSymbolName =
   | 'square.and.arrow.up'
   | 'star'
   | 'star.fill'
-  | 'x';
+  | 'x'
+  | 'wrench.fill'
+  | 'flask.fill'
+  | 'hand.raised.fill'
+  | 'ellipsis.circle.fill'
+  | 'questionmark.circle.fill';
 
 const ICONS: Record<IconSymbolName, any> = {
   'house.fill': fa.faHouse,
@@ -52,7 +57,12 @@ const ICONS: Record<IconSymbolName, any> = {
   'square.and.arrow.up': fa.faShareAlt,
   'star': fa.faStar,
   'star.fill': fa.faStar,
-  'x': fa.faXmark
+  'x': fa.faXmark,
+  'wrench.fill': fa.faWrench,
+  'flask.fill': fa.faFlask,
+  'hand.raised.fill': fa.faHandHoldingHeart,
+  'ellipsis.circle.fill': fa.faEllipsisH,
+  'questionmark.circle.fill': fa.faQuestionCircle,
 };
 
 export function IconSymbol({

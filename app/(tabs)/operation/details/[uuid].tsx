@@ -135,7 +135,7 @@ export default function OperationDetailScreen() {
     getOperation(uuid, false);
   }
 
-  function getDate(dateString: string | undefined): string {
+  function getDate(dateString: string | undefined, ignoreAnonymization: boolean = false): string {
     if (dateString) {
       const date = new Date(dateString);
 
@@ -147,7 +147,7 @@ export default function OperationDetailScreen() {
         minute: "2-digit",
       });
 
-      if (operation?.system.serviceOrigin === ServiceOriginEnum.CA_LFV_PUB) {
+      if (!ignoreAnonymization && operation?.system.serviceOrigin === ServiceOriginEnum.CA_LFV_PUB) {
         dateResult = dateResult.slice(0, -2) + "xx";
       }
 
@@ -449,7 +449,29 @@ export default function OperationDetailScreen() {
                     </ThemedText>
                     <ThemedText>{getDate(operation.startTime)}</ThemedText>
                   </View>
-                  { operation?.system.serviceOrigin !== ServiceOriginEnum.CA_LFV_PUB && (
+                  { operation?.system.serviceOrigin == ServiceOriginEnum.CA_LFV_PUB ? (
+                    <View>
+                      <ThemedText
+                        style={{
+                          opacity: 0.5,
+                          fontSize: 14,
+                          lineHeight: 15,
+                          textAlign: "right",
+                        }}
+                      >
+                        {t("operation.details.status")}
+                      </ThemedText>
+                      <ThemedText
+                        style={{
+                          textAlign: "right",
+                        }}
+                      >
+                        {operation.endTime
+                          ? t("operation.details.operationEnded")
+                          : t("operation.details.inOperation")}
+                      </ThemedText>
+                    </View>
+                  ) : (
                     <View>
                       <ThemedText
                         style={{
@@ -1053,7 +1075,7 @@ export default function OperationDetailScreen() {
                       </ThemedText>
                       <ThemedText style={{ opacity: 0.5 }}>
                         {operation.system.firstSeen
-                          ? getDate(operation.system.firstSeen)
+                          ? getDate(operation.system.firstSeen, true)
                           : "---"}
                       </ThemedText>
                     </View>
@@ -1065,7 +1087,7 @@ export default function OperationDetailScreen() {
                       </ThemedText>
                       <ThemedText style={{ opacity: 0.5 }}>
                         {operation.system.lastUpdate
-                          ? getDate(operation.system.lastUpdate)
+                          ? getDate(operation.system.lastUpdate, true)
                           : "---"}
                       </ThemedText>
                     </View>
@@ -1075,7 +1097,7 @@ export default function OperationDetailScreen() {
                       </ThemedText>
                       <ThemedText style={{ opacity: 0.5 }}>
                         {operation.system.lastSeen
-                          ? getDate(operation.system.lastSeen)
+                          ? getDate(operation.system.lastSeen, true)
                           : "---"}
                       </ThemedText>
                     </View>

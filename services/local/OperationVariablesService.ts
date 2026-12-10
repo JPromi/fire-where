@@ -1,102 +1,58 @@
+import { IconSymbolName } from "@/components/ui/IconSymbol";
 import { Colors } from "@/constants/Colors";
+import { AlarmCategoryEnum } from "@/enums/AlarmCategoryEnum";
 import { ColorSchemeName } from "react-native";
 
 export class OperationVariablesService {
-  static getOperationTypeColor(operationType: string, colorScheme: ColorSchemeName): string {
-    switch (operationType) {
-      case 'B':
-      case 'BMA':
-      case 'F':
-        return Colors[colorScheme ?? 'light'].opFire;
-      case 'T':
-      case 'V':
-      case 'KL':
-        return Colors[colorScheme ?? 'light'].opTechnical;
-      case 'G':
-      case 'S':
-        return Colors[colorScheme ?? 'light'].opChemical;
-      case 'SOF':
-      case 'SD':
-        return Colors[colorScheme ?? 'light'].opSupport;
+  static getOperationTypeColor(alarmCategory: AlarmCategoryEnum, colorScheme: ColorSchemeName | null): string {
+    colorScheme = colorScheme || 'light';
+
+    switch (alarmCategory) {
+      case AlarmCategoryEnum.FIRE:
+        return Colors[colorScheme].opFire;
+      case AlarmCategoryEnum.TECHNICAL:
+        return Colors[colorScheme].opTechnical;
+      case AlarmCategoryEnum.CHEMICAL:
+        return Colors[colorScheme].opChemical;
+      case AlarmCategoryEnum.SUPPORT:
+        return Colors[colorScheme].opSupport;
       default:
-        return Colors[colorScheme ?? 'light'].opOther;
+        return Colors[colorScheme].opOther;
     }
   }
 
-  static getOperationTypeTextColor(operationType: string, colorScheme: ColorSchemeName): string {
-    switch (operationType) {
-      case 'B':
-      case 'BMA':
-      case 'F':
-        return Colors[colorScheme ?? 'light'].opFireText;
-      case 'T':
-      case 'V':
-      case 'KL':
-        return Colors[colorScheme ?? 'light'].opTechnicalText;
-      case 'G':
-      case 'S':
-        return Colors[colorScheme ?? 'light'].opChemicalText;
-      case 'SOF':
-      case 'SD':
-        return Colors[colorScheme ?? 'light'].opSupportText;
+  static getOperationTypeTextColor(alarmCategory: AlarmCategoryEnum, colorScheme: ColorSchemeName | null): string {
+    colorScheme = colorScheme || 'light';
+    
+    switch (alarmCategory) {
+      case AlarmCategoryEnum.FIRE:
+        return Colors[colorScheme].opFireText;
+      case AlarmCategoryEnum.TECHNICAL:
+        return Colors[colorScheme].opTechnicalText;
+      case AlarmCategoryEnum.CHEMICAL:
+        return Colors[colorScheme].opChemicalText;
+      case AlarmCategoryEnum.SUPPORT:
+        return Colors[colorScheme].opSupportText;
       default:
-        return Colors[colorScheme ?? 'light'].opOtherText;
+        return Colors[colorScheme].opOtherText;
     }
   }
 
-  static getOperationCategoryColorTyrol(operationCategory: string, colorScheme: ColorSchemeName): string {
-    switch (operationCategory) {
-      case 'BRANDG':
-      case 'BRANDK':
-      case 'EXPLOSION':
-      case 'BMA':
-      case 'BSW':
-        return Colors[colorScheme ?? 'light'].opFire;
-      case 'TECHNIK':
-      case 'VERKEHR':
-      case 'WASSER':
-      case 'EINSTURZ':
-      case 'RETTUNG':
-      case 'BAHN':
-      case 'FLUG':
-      case 'STROM':
-        return Colors[colorScheme ?? 'light'].opTechnical;
-      case 'ÖL':
-      case 'ABC':
-      case 'GAS':
-        return Colors[colorScheme ?? 'light'].opChemical;
-      case 'UNTERSTÜTZUNG':
-        return Colors[colorScheme ?? 'light'].opSupport;
+  static getOperationTypeIcon(alarmCategory: AlarmCategoryEnum): IconSymbolName {
+    
+    switch (alarmCategory) {
+      case AlarmCategoryEnum.FIRE:
+        return 'flame.fill';
+      case AlarmCategoryEnum.TECHNICAL:
+        return 'wrench.fill';
+      case AlarmCategoryEnum.CHEMICAL:
+        return 'flask.fill';
+      case AlarmCategoryEnum.SUPPORT:
+        return 'hand.raised.fill';
+      case AlarmCategoryEnum.OTHER:
+        return 'ellipsis.circle.fill';
       default:
-        return Colors[colorScheme ?? 'light'].opOther;
-    }
-  }
-
-  static getOperationCategoryTextColorTyrol(operationCategory: string, colorScheme: ColorSchemeName): string {
-    switch (operationCategory) {
-      case 'BRANDG':
-      case 'BRANDK':
-      case 'EXPLOSION':
-      case 'BMA':
-      case 'BSW':
-        return Colors[colorScheme ?? 'light'].opFireText;
-      case 'TECHNIK':
-      case 'VERKEHR':
-      case 'WASSER':
-      case 'EINSTURZ':
-      case 'RETTUNG':
-      case 'BAHN':
-      case 'FLUG':
-      case 'STROM':
-        return Colors[colorScheme ?? 'light'].opTechnicalText;
-      case 'ÖL':
-      case 'ABC':
-      case 'GAS':
-        return Colors[colorScheme ?? 'light'].opChemicalText;
-      case 'UNTERSTÜTZUNG':
-        return Colors[colorScheme ?? 'light'].opSupportText;
-      default:
-        return Colors[colorScheme ?? 'light'].opOtherText;
+        return 'questionmark.circle.fill';
     }
   }
 }

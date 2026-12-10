@@ -1,3 +1,4 @@
+import { AlarmCategoryEnum } from "@/enums/AlarmCategoryEnum";
 import { ServiceOriginEnum } from "@/enums/ServiceOriginEnum";
 import { OperationFiredepartment } from "./OperationFiredepartment";
 import { OperationUnit } from "./OperationUnit";
@@ -17,6 +18,7 @@ export type Operation = {
     type?: string;
     level?: number;
     levelAddition?: string;
+    category: AlarmCategoryEnum;
     message?: string;
     upperAustriaId?: string;
     upperAustriaType?: string;
