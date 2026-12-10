@@ -15,7 +15,7 @@ on:
 jobs:
   build:
     name: Build and upload IPA
-    runs-on: macos-latest
+    runs-on: xcode-27
     environment: App Store
 
     if: >
@@ -26,6 +26,7 @@ jobs:
       APP_BUNDLE_ID: com.jpromi.firePoint
       IOS_WORKSPACE: FirePoint
       IOS_SCHEME: FirePoint
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
 
     steps:
       # ------------------------------------------------------------
