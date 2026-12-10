@@ -184,6 +184,9 @@
       "alarmed": "Alarmiranje",
       "inOperationSince": "U intervenciji od",
       "operationDuration": "Trajanje intervencije",
+      "status": "Status",
+      "inOperation": "U intervenciji",
+      "operationEnded": "Intervencija završena",
       "shareMessage": "{{alarm}} - {{title}}\n{{url}}",
       "summary": {
         "firedepartment_one": "{{count}} Vatrogasno društvo",

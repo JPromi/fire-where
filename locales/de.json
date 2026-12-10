@@ -189,6 +189,9 @@
       "alarmed": "Alarmierung",
       "inOperationSince": "Im Einsatz seit",
       "operationDuration": "Einsatzdauer",
+      "status": "Status",
+      "inOperation": "Im Einsatz",
+      "operationEnded": "Einsatz beendet",
       "shareMessage": "{{alarm}} - {{title}}\n{{url}}",
       "extendedData": {
         "title": "Erweiterte Einsatz Daten",

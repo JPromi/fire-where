@@ -449,7 +449,29 @@ export default function OperationDetailScreen() {
                     </ThemedText>
                     <ThemedText>{getDate(operation.startTime)}</ThemedText>
                   </View>
-                  { operation?.system.serviceOrigin !== ServiceOriginEnum.CA_LFV_PUB && (
+                  { operation?.system.serviceOrigin == ServiceOriginEnum.CA_LFV_PUB ? (
+                    <View>
+                      <ThemedText
+                        style={{
+                          opacity: 0.5,
+                          fontSize: 14,
+                          lineHeight: 15,
+                          textAlign: "right",
+                        }}
+                      >
+                        {t("operation.details.status")}
+                      </ThemedText>
+                      <ThemedText
+                        style={{
+                          textAlign: "right",
+                        }}
+                      >
+                        {operation.endTime
+                          ? t("operation.details.operationEnded")
+                          : t("operation.details.inOperation")}
+                      </ThemedText>
+                    </View>
+                  ) : (
                     <View>
                       <ThemedText
                         style={{
